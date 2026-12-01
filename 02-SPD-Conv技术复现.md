@@ -56,8 +56,8 @@ class SPDConv(nn.Module):
 
 为便于在 GitHub 上直接运行，本报告提供一个不依赖 YOLOv10 仓库的最小实现：
 
-- [`minimal_spdconv/spdconv.py`](minimal_spdconv/spdconv.py)
-- [`minimal_spdconv/README.md`](minimal_spdconv/README.md)
+- [`spdconv/spdconv.py`](spdconv/spdconv.py)
+- [`spdconv/README.md`](spdconv/README.md)
 
 运行方式：
 
@@ -204,7 +204,7 @@ AT3/
 │   ├── spd_acc.png
 │   ├── spd_cost.png
 │   └── spd_pr.png
-└── minimal_spdconv/             # 最小复现代码
+└── spdconv/                     # 最小复现代码
     ├── spdconv.py
     ├── README.md
     └── requirements.txt

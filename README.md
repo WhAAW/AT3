@@ -16,7 +16,7 @@
 
 - 报告：[02-SPD-Conv技术复现.md](02-SPD-Conv技术复现.md) / [02-SPD-Conv技术复现.docx](02-SPD-Conv技术复现.docx)
 - 结果图：[figures/](figures/)
-- 最小代码：[minimal_spdconv/](minimal_spdconv/)
+- 最小代码：[spdconv/](spdconv/)
 
 复现对象为 Sunkara & Luo 的 *No More Strided Convolutions or Pooling*（SPD-Conv, ECML PKDD 2022）。
 载体为 YOLOv10n，仅将 P2–P4 下采样替换为 SPDConv，数据集为 Football Player Detection。
@@ -32,7 +32,7 @@
 
 ```bash
 pip install torch
-python minimal_spdconv/spdconv.py
+python spdconv/spdconv.py
 ```
 
 输出包含形状、无损重排、单像素保留与 SCDown 代价对比四项检查，CPU 即可运行。
