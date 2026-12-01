@@ -28,6 +28,20 @@
 | YOLOv10n（基线） | 0.778 | 0.704 | 0.748 | 0.554 | 2.70 | 8.4 |
 | + SPDConv | 0.898 | 0.682 | 0.775 | 0.604 | 3.69 | 10.7 |
 
+### 结果图
+
+![图1 基线与 +SPDConv 的 mAP@0.5](figures/spd_acc.png)
+
+*图1　基线与 +SPDConv 的整体/足球类别 mAP@0.5*
+
+![图2 参数与 GFLOPs](figures/spd_cost.png)
+
+*图2　参数与 GFLOPs：SPD-Conv 以计算上升换取小目标精度*
+
+![图3 精确率与召回率](figures/spd_pr.png)
+
+*图3　P/R 变化：精确率提升，召回率小幅下降*
+
 ### 最小代码运行
 
 ```bash
