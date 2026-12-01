@@ -1,0 +1,23 @@
+{
+  "task_id": "at3-agent-001",
+  "version": "1.0",
+  "objective": "在离线来源包中检索并读取三个相关来源，生成一页含 citation 的研究简报，主题为 SPD-Conv 在 YOLO 系列小目标检测中的位置。",
+  "source_package": "fixtures/sources/sources.json",
+  "seed_query": "SPD-Conv 下采样 小目标 YOLO 检测",
+  "allowed_tools": ["search_sources", "read_source"],
+  "constraints": {
+    "network": false,
+    "max_steps": 6,
+    "min_sources_read": 3,
+    "min_distinct_citations": 3,
+    "brief_max_chars": 700,
+    "required_sections": ["背景", "机制", "证据与代价", "结论"]
+  },
+  "required_outputs": [
+    "final-brief.md",
+    "trajectory.jsonl",
+    "tool-results.jsonl",
+    "provenance.json"
+  ],
+  "validator": "harness/validator.py"
+}

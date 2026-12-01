@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "tools": [
+    {
+      "name": "search_sources",
+      "description": "在离线来源包中按关键词检索来源。返回按匹配分数排序的来源 id、标题与摘要片段；不会访问网络。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "检索关键词，例如：SPD-Conv 下采样 小目标 YOLO 检测" },
+          "top_k": { "type": "integer", "minimum": 1, "maximum": 10, "default": 5 }
+        },
+        "required": ["query"]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string" },
+                "title": { "type": "string" },
+                "score": { "type": "number" },
+                "snippet": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read_source",
+      "description": "按来源 id 读取一篇来源的完整正文。只允许读取来源包中存在的 id；不会访问网络。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "source_id": { "type": "string", "description": "来源 id，例如 S1–S5" }
+        },
+        "required": ["source_id"]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "content": { "type": "string" },
+          "chars": { "type": "integer" }
+        }
+      }
+    }
+  ],
+  "notes": [
+    "所有工具均在本地 fixtures 目录内执行，无网络、无外部 API。",
+    "工具描述为清晰版本；对照实验只改变 max_steps，不改变描述。"
+  ]
+}

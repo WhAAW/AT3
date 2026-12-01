@@ -1,6 +1,6 @@
 # AT3 累积式大作业
 
-本仓库包含 AT3 的两部分交付：① 文献综述、② 技术复现。
+本仓库包含 AT3 的三部分交付：① 文献综述、② 技术复现、③ 离线 Agent 任务。
 
 ## ① 文献综述
 
@@ -36,6 +36,19 @@ python spdconv/spdconv.py
 ```
 
 输出包含形状、无损重排、单像素保留与 SCDown 代价对比四项检查，CPU 即可运行。
+
+## ③ 用 Agent 完成离线来源整理
+
+- 目录：[03-agent/](03-agent/)
+- 内容：离线来源包（5 篇摘要）、`task-contract.json`、`tool-schema.json`、确定性 agent tool loop、final-state validator
+- 一键运行：
+
+```bash
+python 03-agent/harness/run_experiment.py
+```
+
+- 受控比较：`max_steps=3` 在第三次读取前预算耗尽，validator 失败；`max_steps=6` 读取 3 个来源并通过 validator
+- 工件：`final-brief.md`、`trajectory.jsonl`、`tool-results.jsonl`、`evaluation.csv`、`error-note.md`、`provenance.json`、`analysis.md`
 
 ## 说明
 

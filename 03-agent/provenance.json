@@ -1,0 +1,26 @@
+{
+  "run_id": "steps6",
+  "timestamp_utc": "2026-12-01T10:17:24.263310+00:00",
+  "task_id": "at3-agent-001",
+  "config": {
+    "max_steps": 6,
+    "seed_query": "SPD-Conv 下采样 小目标 YOLO 检测",
+    "policy": "deterministic-keyword-policy",
+    "brief_generator": "template-from-read-sources"
+  },
+  "network_used": false,
+  "model_used": null,
+  "hashes": {
+    "sources_sha256": "4192fa826df8a713fa8dafa4f2ffdec50edb10d63b144ad60333d01e6860e763",
+    "contract_sha256": "d8ac52001e0038085e25715e5fa5a7101fc30a15af5ae99b95e89d046d898759",
+    "tool_schema_sha256": "9c2ac91b564caea305a0d82f6c628d11c0f43dbd4578bd4cd7725d37f808f0b6",
+    "harness_sha256": "43d0ce0e95bc04809255b8d5203319fcad38397417ade2da6ddd338ac20e6e48"
+  },
+  "artifacts": [
+    "final-brief.md",
+    "tool-results.jsonl",
+    "trajectory.jsonl",
+    "provenance.json"
+  ],
+  "command": "python harness/run_agent.py --max-steps 6 --out E:/phd_DDD/AT3/03-agent/runs/steps6"
+}

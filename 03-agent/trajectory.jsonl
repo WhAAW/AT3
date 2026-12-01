@@ -1,0 +1,5 @@
+{"step": 1, "type": "tool_call", "tool": "search_sources", "arguments": {"query": "SPD-Conv 下采样 小目标 YOLO 检测", "top_k": 5}, "observation": {"count": 5, "top_ids": ["S4", "S5", "S2", "S1", "S3"]}}
+{"step": 2, "type": "tool_call", "tool": "read_source", "arguments": {"source_id": "S4"}, "observation": {"id": "S4", "title": "SPD-Conv：空间到深度的无损下采样", "chars": 265}}
+{"step": 3, "type": "tool_call", "tool": "read_source", "arguments": {"source_id": "S5"}, "observation": {"id": "S5", "title": "小目标检测的瓶颈：下采样、标签分配与评价", "chars": 164}}
+{"step": 4, "type": "tool_call", "tool": "read_source", "arguments": {"source_id": "S2"}, "observation": {"id": "S2", "title": "YOLOv10：一致双分配与 NMS-free 端到端检测", "chars": 185}}
+{"step": 5, "type": "final", "artifact": "final-brief.md", "citations": ["S2", "S4", "S5"]}
