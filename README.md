@@ -10,7 +10,7 @@
   - YOLOv9（ICLR 2024）
   - YOLOv10（NeurIPS 2024）
   - RT-DETR（CVPR 2024）
-- 内容：知识图谱、核心文献对比表、SPD-Conv 专节、批判性分析，以及 ② 的复现结果
+- 内容：知识图谱、核心文献对比表、SPD-Conv 专节、批判性分析，以及 ②/③ 的复现与 Agent 结果
 
 ## ② 技术复现：SPD-Conv
 
