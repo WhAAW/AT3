@@ -1,0 +1,43 @@
+# AT3 累积式大作业
+
+本仓库包含 AT3 的两部分交付：① 文献综述、② 技术复现。
+
+## ① 文献综述
+
+- 文档：[01-文献综述.docx](01-文献综述.docx)
+- 主题：YOLO 系列目标检测演进与小目标检测方法
+- 核心文献 7 篇，其中 2024 年顶级会议论文 3 篇：
+  - YOLOv9（ICLR 2024）
+  - YOLOv10（NeurIPS 2024）
+  - RT-DETR（CVPR 2024）
+- 内容：知识图谱、核心文献对比表、SPD-Conv 专节、批判性分析，以及 ② 的复现结果
+
+## ② 技术复现：SPD-Conv
+
+- 报告：[02-SPD-Conv技术复现.md](02-SPD-Conv技术复现.md) / [02-SPD-Conv技术复现.docx](02-SPD-Conv技术复现.docx)
+- 结果图：[figures/](figures/)
+- 最小代码：[minimal_spdconv/](minimal_spdconv/)
+
+复现对象为 Sunkara & Luo 的 *No More Strided Convolutions or Pooling*（SPD-Conv, ECML PKDD 2022）。
+载体为 YOLOv10n，仅将 P2–P4 下采样替换为 SPDConv，数据集为 Football Player Detection。
+
+### 结果摘要
+
+| 配置 | P | R | mAP@0.5 | football mAP@0.5 | 参数/M | GFLOPs |
+| --- | --- | --- | --- | --- | --- | --- |
+| YOLOv10n（基线） | 0.778 | 0.704 | 0.748 | 0.554 | 2.70 | 8.4 |
+| + SPDConv | 0.898 | 0.682 | 0.775 | 0.604 | 3.69 | 10.7 |
+
+### 最小代码运行
+
+```bash
+pip install torch
+python minimal_spdconv/spdconv.py
+```
+
+输出包含形状、无损重排、单像素保留与 SCDown 代价对比四项检查，CPU 即可运行。
+
+## 说明
+
+- ② 的训练指标取自实验记录（与 YOLOv10-FOD 论文表 5 同协议），未表述为原论文的官方结果。
+- 原论文的图像分类实验未复现，只复现检测侧的核心机制；偏差已在报告第 6 节披露。
